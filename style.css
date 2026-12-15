@@ -44,12 +44,11 @@
   --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --cjk: "Songti SC", "STSong", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
 
-  /* The photo. --photo-pos: which part of profile.jpg stays in view (x y);
-     raise x to show more of the right side. --photo-zoom: 1 shows the whole
-     height; 1.12 zooms in a little so the water bottle at the lower-left
-     corner of the picture stays out of the frame. */
-  --photo-pos: 64% 38%;
-  --photo-zoom: 1.12;
+  /* The photo. profile.jpg is already cut to the frame's 11 : 12 shape, so
+     it shows whole. --photo-pos: which part stays in view if the frame and
+     photo shapes differ (x y); --photo-zoom: 1 = no zoom, bigger = zoom in. */
+  --photo-pos: 50% 50%;
+  --photo-zoom: 1;
   --photo-w: 236px;      /* width of the photo on wide screens */
   --photo-r: 32px;       /* corner roundness */
   --measure: 44rem;
