@@ -11,7 +11,7 @@ style.css       colours, fonts, layout
 script.js       small interactions (theme switch, nav, copy, the dog)
 favicon.svg     browser-tab icon (Bernese face)
 404.html        shown for missing pages (e.g. old links from the previous site)
-images/         profile.jpg (800×800) and profile-400.jpg (same photo, 400×400)
+images/         profile.jpg (480×524) and profile-400.jpg (same photo, 400×437)
 files/          CV.pdf, paper and slide PDFs
 ```
 
@@ -61,26 +61,28 @@ years uses `<span class="date">2027, 2026</span>` in place of the `<time>` part.
 
 ## 更换照片 · Swap the photo
 
-1. Replace `images/profile.jpg` with a square photo (800×800 is ideal).
-2. Re-make the small copy (macOS):
+1. Replace `images/profile.jpg` with a photo already cut to the frame's shape,
+   11 : 12 (slightly taller than wide), e.g. 480×524 — the current one is.
+2. Re-make the small copy (macOS), keeping the same shape:
    ```bash
-   sips -s format jpeg -z 400 400 images/profile.jpg --out images/profile-400.jpg
+   sips -s format jpeg --resampleWidth 400 images/profile.jpg --out images/profile-400.jpg
    ```
-3. The rounded frame (slightly taller than wide, 11 : 12) crops the photo. To
-   choose what stays visible, edit these lines near the top of `style.css`:
+   and set `width`/`height` on `<img class="portrait"` (and `og:image:width` /
+   `og:image:height`) to the new photo's size.
+3. The rounded frame shows the photo whole when the shapes match. To fine-tune
+   what stays visible, edit these lines near the top of `style.css`:
    ```css
-   --photo-pos: 64% 38%;   /* x% y%: which part of the picture stays in view */
-   --photo-zoom: 1.12;     /* 1 = whole height; bigger = zoom in */
+   --photo-pos: 50% 50%;   /* x% y%: which part of the picture stays in view */
+   --photo-zoom: 1;        /* 1 = no zoom; bigger = zoom in */
    --photo-w: 236px;       /* photo width on wide screens */
    --photo-r: 32px;        /* corner roundness */
    ```
    A bigger first number moves the view to the right side of the photo, a bigger
-   second number moves it down. The current values keep the water bottle at the
-   lower-left corner of `profile.jpg` out of the frame; with a new photo,
-   `--photo-pos: 50% 40%` and `--photo-zoom: 1` are a good start. The tinted tile
-   behind the photo is `--photo-tile`: the light value is at the very top; the
-   dark value appears twice, in the `prefers-color-scheme: dark` block and in
-   `:root[data-theme="dark"]` just below it. Change both dark lines.
+   second number moves it down (this only matters when you zoom in or the photo
+   is not 11 : 12). The tinted tile behind the photo is `--photo-tile`: the light
+   value is at the very top; the dark value appears twice, in the
+   `prefers-color-scheme: dark` block and in `:root[data-theme="dark"]` just
+   below it. Change both dark lines.
 4. If you change the file name, also update the `src` / `srcset` of
    `<img class="portrait"` in the hero (that is the photo people see), plus
    `og:image` / `twitter:image` and the JSON-LD `"image"` in the `<head>` of
@@ -159,7 +161,7 @@ be changed in the image version). In `index.html`, search for `visitor-map`.
 ## 其他 · Other notes
 
 - **After editing `style.css` or `script.js`**: in the `<head>` of `index.html`,
-  raise the number in `style.css?v=9` / `script.js?v=9` (e.g. to `v=10`).
+  raise the number in `style.css?v=10` / `script.js?v=10` (e.g. to `v=11`).
   Browsers keep these files for about 10 minutes; a new number makes them
   fetch the new version at once instead of mixing new HTML with old styles.
 
