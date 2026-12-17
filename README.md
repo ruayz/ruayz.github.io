@@ -1,17 +1,18 @@
 # Zhi Yang · 个人主页 (ruayz.github.io)
 
 A plain static site: `index.html` (content), `style.css` (look), `script.js`
-(optional extras: theme switch, sticky nav, copy-email, and the Bernese lying
-at the bottom of the page).
+(optional extras: theme switch, photo gallery, sticky nav, and the calico at
+the bottom of the page).
 No build step. Push to GitHub and Pages serves it. `.nojekyll` must stay.
 
 ```
 index.html      all the text: bio, publications, projects, …
 style.css       colours, fonts, layout
-script.js       small interactions (theme switch, nav, copy, the dog)
+script.js       small interactions (theme switch, gallery, nav, the cat)
 favicon.svg     browser-tab icon (Bernese face)
 404.html        shown for missing pages (e.g. old links from the previous site)
-images/         profile.jpg / crim-dell.jpg (480×524, the hero photos) and their 400-wide copies
+images/         profile.jpg / crim-dell.jpg (480×524, the hero photos) and their 400-wide copies;
+                cat-sit.webp / cat-sleep.webp (the calico on the footer line, awake / asleep)
 files/          CV.pdf, paper and slide PDFs
 ```
 
@@ -22,10 +23,7 @@ cd path/to/this/folder
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000/>. (Opening `index.html` directly also works.
-The "Copy" button next to the email address needs a secure page: https,
-localhost, or a file opened directly. On other plain-http addresses it stays
-hidden and the address can still be selected and copied by hand.)
+Then open <http://localhost:8000/>. (Opening `index.html` directly also works.)
 
 ## 添加论文 · Add a publication
 
@@ -74,9 +72,15 @@ years uses `<span class="date">2027, 2026</span>` in place of the `<time>` part.
    ```css
    --photo-pos: 50% 50%;   /* x% y%: which part of the picture stays in view */
    --photo-zoom: 1;        /* 1 = no zoom; bigger = zoom in */
-   --photo-w: 236px;       /* photo width on wide screens */
+   --photo-w: 240px;       /* photo width on medium screens (821–1099px wide) */
+   --photo-x: 14px;        /* moves the photo right (0 = flush with the text below) */
    --photo-r: 32px;        /* corner roundness */
    ```
+   On medium screens the space between the photo and the name is `column-gap`
+   in the `.hero` rule (66px; bigger moves the whole text block to the right).
+   On tablets and phones the photo stays at the left edge (`--photo-x: 0px` in
+   the 820px block). Big screens (1100px and wider) have their own layout,
+   see "Page layout" below.
    A bigger first number moves the view to the right side of the photo, a bigger
    second number moves it down (this only matters when you zoom in or the photo
    is not 11 : 12). The tinted tile behind the photo is `--photo-tile`: the light
@@ -87,6 +91,21 @@ years uses `<span class="date">2027, 2026</span>` in place of the `<time>` part.
    first `<img class="portrait"` in the hero (that is the photo people see first), plus
    `og:image` / `twitter:image` and the JSON-LD `"image"` in the `<head>` of
    `index.html`.
+
+## 页面布局 · Page layout
+
+- **Big screens (1100px and wider)**: the top of the page is two columns. On
+  the left: role and school, the photo, the name, the tagline and the links; on
+  the right: the About paragraphs. From "Research interests" down, every
+  section uses the full width. The settings are in the block that starts with
+  `Wide screens: photo beside the About text` in `style.css`:
+  `--measure` is the page width (60rem = 960px; bigger = wider, less empty
+  space at the sides), `--side-w` the left column (280px) and `--photo-w` the
+  photo there (236px).
+- **Medium screens (821–1099px)**: photo on the left, name and links beside
+  it, everything else below in one column (44rem wide, `--measure` at the top
+  of `style.css`).
+- **Tablets and phones**: see the 820px and 640px blocks under "Responsive".
 
 ## 照片轮播 · Photo gallery
 
@@ -111,45 +130,28 @@ search for `photo-slides`.
 
 Overwrite `files/CV.pdf` with the new file (same name). Nothing else to change.
 
-## 狗狗 · The dog
+## 三花猫 · The cat
 
-A Bernese Mountain Dog lies at the right-hand end of the footer line, chin on
-its paw, with three faint paw prints leading up to it: it walked along the line
-and lay down. In the light theme its eyes are open; in the dark theme it is
-asleep (eyes closed, little z's). It is the same drawing in both themes, only
-the eyes and the z's change. While you are at the footer it takes a slow breath
-or two now and then (awake it blinks, asleep its z's drift; a few rounds, then
-it lies still); pointing at it or reaching it with the Tab key brings a couple
-more. Click or tap it and a heart floats up and its tail thumps. With "reduce
-motion" switched on nothing moves (a pet just shows the heart). With JavaScript
-off it simply lies there; pressing it still shows the heart for a moment, but
-there is no tail thump or screen-reader message.
+A felt calico sits at the right-hand end of the footer line, with three faint
+cat paw prints leading up to it: it walked along the line and stopped there.
+In the light theme it sits up awake; in the dark theme it is curled up asleep.
+Click or tap it and a heart floats up. With "reduce motion" switched on the heart just appears; with
+JavaScript off, pressing it still shows the heart for a moment.
 
-- **Size**: `--dog-w` under "Footer" in `style.css` (the width of the drawing,
-  about 101px; its height follows). Phones use a smaller value
-  (`--dog-w: 89.175px`) under `@media (max-width: 640px)` further down, so
-  change both. If you make it much bigger, also raise the `height` of
-  `.footer-ground` (90px, and 82px on phones) so the heart still has room
-  above it.
-- **Breathing speed**: `--breath-time` (5.2s for one breath, with one blink in
-  it when awake) in `style.css`, next to the breathing animations.
-- **Eyes**: the open eye is `<g class="eye-open">` and the closed one
-  `<path class="lid">`, both in the dog's head in `index.html`. Which shows is
-  set by `--dog-awake` / `--dog-asleep` with the theme colours at the top of
-  `style.css` (to keep it asleep in both themes, set `--dog-awake: none` and
-  `--dog-asleep: inline` in the light block too).
-- **Colours**: the `--bmd-*` colours at the top of `style.css`. Most of them
-  also colour the little dog on the theme switch in the top right; only
-  `--bmd-outline` (the outline: a soft slate by day, a lighter blue-grey after
-  dark) and `--bmd-soft` (the faint fur lines) are the footer dog's alone. The
-  heart is `--heart`. Every dark colour is written twice, so change both.
-- **Remove it**: to remove the dog and its paw prints, delete the whole
-  `<div class="footer-ground">…</div>` in the footer of `index.html` (the strip
-  above the footer line goes with it). To remove only the dog, delete the
-  `<button class="dog" …>…</button>` inside it; to remove only the paw prints,
-  delete the `<div class="paw-trail" …>…</div>`. Nothing else needs to change.
-- **The drawing** is the `<svg class="dog-art">` inside that button. It is
-  hand-tuned artwork; there is no need to edit it.
+- **The pictures:** `images/cat-sit.webp` (awake) and `images/cat-sleep.webp`
+  (asleep), transparent background, twice the size they are shown. To swap
+  one, keep the name. Which shows is set by `--cat-awake` / `--cat-asleep` with
+  the theme colours at the top of `style.css` (to keep it asleep in both
+  themes, set `--cat-awake: none` and `--cat-asleep: block` in the light block
+  too).
+- **Size:** `--cat-h` in `style.css` (its height asleep: `50px`, and `42px` on phones
+  under `@media (max-width: 640px)`, so change both). If you make it much
+  bigger, also raise the `height` of `.footer-ground` (90px, 82px on phones)
+  so the heart still has room above it.
+- **Remove it:** to remove the cat and its paw prints, delete the whole
+  `<div class="footer-ground">…</div>` in the footer of `index.html`. To remove
+  only the cat, delete the `<button class="cat" …>…</button>`; only the paw
+  prints, the `<div class="paw-trail" …>…</div>`.
 
 ## 访客地图 · Visitor map
 
@@ -180,7 +182,7 @@ be changed in the image version). In `index.html`, search for `visitor-map`.
 ## 其他 · Other notes
 
 - **After editing `style.css` or `script.js`**: in the `<head>` of `index.html`,
-  raise the number in `style.css?v=11` / `script.js?v=11` (e.g. to `v=12`).
+  raise the number in `style.css?v=12` / `script.js?v=12` (e.g. to `v=13`).
   Browsers keep these files for about 10 minutes; a new number makes them
   fetch the new version at once instead of mixing new HTML with old styles.
 
@@ -191,10 +193,8 @@ be changed in the image version). In `index.html`, search for `visitor-map`.
   The light colours come first. Every dark colour is written twice, in the
   `prefers-color-scheme: dark` block and in `:root[data-theme="dark"]`, so
   change a dark colour in both places.
-- Everything works with JavaScript turned off (the theme switch and the Copy
-  buttons are then hidden, and the dog just lies at the end of the line).
-- **Email address**: shown under the links at the top of `index.html`
-  (search `email-list`), with its Copy button; to show another address, copy
-  that `<li class="email-line">` line and give it a new `id`. The "Email" link
-  above it opens the same W&M address (`mailto:zyang23&#64;wm.edu`).
+- Everything works with JavaScript turned off (the theme switch is then
+  hidden, and the cat just sleeps at the end of the line).
+- **Email**: the "Email" link at the top of `index.html` opens the W&M address
+  (search `mailto:`; `&#64;` is the @, written that way to slow down spam bots).
 - Respecting "reduce motion": all animation stops if the visitor asks for it.
