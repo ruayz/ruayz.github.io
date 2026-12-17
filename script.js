@@ -70,6 +70,47 @@
     else mapImg.addEventListener("error", hideMap);
   }
 
+  /* ----- Photo gallery in the hero: dots, arrows and arrow keys ----- */
+  // The photos scroll sideways and snap (style.css); this adds the controls.
+  var galStrip = document.getElementById("photo-slides");
+  if (galStrip) {
+    var galSlides = galStrip.querySelectorAll(".slide");
+    var galDotsBox = document.querySelector(".slide-dots");
+    var galDots = galDotsBox ? galDotsBox.querySelectorAll("button") : [];
+    var galPrev = document.querySelector(".slide-prev"), galNext = document.querySelector(".slide-next");
+    var galAt = 0, galTick = 0;
+    var galShow = function (i) {   // scroll to photo i (wrapping round at either end)
+      i = (i + galSlides.length) % galSlides.length;
+      galStrip.scrollTo({ left: i * galStrip.clientWidth, behavior: reduced() ? "auto" : "smooth" });
+    };
+    var galMark = function () {    // which photo is in view: update the dots
+      galAt = Math.round(galStrip.scrollLeft / Math.max(1, galStrip.clientWidth));
+      for (var d = 0; d < galDots.length; d++) {
+        if (d === galAt) galDots[d].setAttribute("aria-current", "true");
+        else galDots[d].removeAttribute("aria-current");
+      }
+    };
+    if (galSlides.length > 1) {
+      if (galDotsBox) galDotsBox.hidden = false;
+      if (galPrev) { galPrev.hidden = false; galPrev.addEventListener("click", function () { galShow(galAt - 1); }); }
+      if (galNext) { galNext.hidden = false; galNext.addEventListener("click", function () { galShow(galAt + 1); }); }
+      Array.prototype.forEach.call(galDots, function (dot, i) {
+        dot.addEventListener("click", function () { galShow(i); });
+      });
+      galStrip.addEventListener("scroll", function () {
+        cancelAnimationFrame(galTick);
+        galTick = requestAnimationFrame(galMark);
+      }, { passive: true });
+      galStrip.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") { e.preventDefault(); galShow(galAt + 1); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); galShow(galAt - 1); }
+      });
+      // keep the same photo in view when the window changes size
+      window.addEventListener("resize", function () { galStrip.scrollLeft = galAt * galStrip.clientWidth; });
+      galMark();
+    }
+  }
+
   /* ----- Short messages for screen readers (copy email, pet the dog) ----- */
   var status = document.getElementById("live-status");
   function announce(msg) {

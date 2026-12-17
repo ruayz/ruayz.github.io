@@ -11,7 +11,7 @@ style.css       colours, fonts, layout
 script.js       small interactions (theme switch, nav, copy, the dog)
 favicon.svg     browser-tab icon (Bernese face)
 404.html        shown for missing pages (e.g. old links from the previous site)
-images/         profile.jpg (480×524) and profile-400.jpg (same photo, 400×437)
+images/         profile.jpg / crim-dell.jpg (480×524, the hero photos) and their 400-wide copies
 files/          CV.pdf, paper and slide PDFs
 ```
 
@@ -67,7 +67,7 @@ years uses `<span class="date">2027, 2026</span>` in place of the `<time>` part.
    ```bash
    sips -s format jpeg --resampleWidth 400 images/profile.jpg --out images/profile-400.jpg
    ```
-   and set `width`/`height` on `<img class="portrait"` (and `og:image:width` /
+   and set `width`/`height` on the first `<img class="portrait"` (and `og:image:width` /
    `og:image:height`) to the new photo's size.
 3. The rounded frame shows the photo whole when the shapes match. To fine-tune
    what stays visible, edit these lines near the top of `style.css`:
@@ -84,9 +84,28 @@ years uses `<span class="date">2027, 2026</span>` in place of the `<time>` part.
    `prefers-color-scheme: dark` block and in `:root[data-theme="dark"]` just
    below it. Change both dark lines.
 4. If you change the file name, also update the `src` / `srcset` of
-   `<img class="portrait"` in the hero (that is the photo people see), plus
+   first `<img class="portrait"` in the hero (that is the photo people see first), plus
    `og:image` / `twitter:image` and the JSON-LD `"image"` in the `<head>` of
    `index.html`.
+
+## 照片轮播 · Photo gallery
+
+The photo frame at the top is a small gallery: your photo first, then the Crim
+Dell bridge. Visitors swipe or scroll sideways, or use the dots under the photo,
+the arrows that appear on the photo (mouse) and the ← → keys. In `index.html`,
+search for `photo-slides`.
+
+- **Add a photo**: cut it to the frame's 11 : 12 shape (e.g. 480×524) and make a
+  400-wide copy, as for your own photo above; then copy one
+  `<figure class="slide" …>…</figure>`, change the image file names and `alt`,
+  the `aria-label` ("3 of 3") and the caption (or delete the `<figcaption>`),
+  and add one more `<button …>` to `slide-dots` ("Photo 3"). Update the other
+  slides' "1 of 3", "2 of 3".
+- **Change the order**: move the `<figure class="slide">` blocks (the first one
+  is shown when the page opens; keep `fetchpriority="high"` on that image and
+  `loading="lazy"` on the others).
+- **Only one photo again**: delete the other `<figure class="slide">` blocks;
+  the dots and arrows then stay hidden by themselves.
 
 ## 更换简历 · Replace the CV
 
@@ -161,7 +180,7 @@ be changed in the image version). In `index.html`, search for `visitor-map`.
 ## 其他 · Other notes
 
 - **After editing `style.css` or `script.js`**: in the `<head>` of `index.html`,
-  raise the number in `style.css?v=10` / `script.js?v=10` (e.g. to `v=11`).
+  raise the number in `style.css?v=11` / `script.js?v=11` (e.g. to `v=12`).
   Browsers keep these files for about 10 minutes; a new number makes them
   fetch the new version at once instead of mixing new HTML with old styles.
 
