@@ -33,10 +33,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500,50&amp;family=Newsreader:ital,wght@0,400..600;1,400&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<script src="script.js?v=11" defer></script>
+<script src="script.js?v=12" defer></script>
 
 <script type="application/ld+json">
 {
@@ -95,11 +95,11 @@
 <!-- Shared decorative symbols -->
 <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
   <symbol id="paw" viewBox="0 0 24 24">
-    <path d="M12 21.2c-3.4 0-6.1-1.8-6.1-4.3 0-2 1.6-3.4 3.1-4.9.9-.9 1.8-1.9 3-1.9s2.1 1 3 1.9c1.5 1.5 3.1 2.9 3.1 4.9 0 2.5-2.7 4.3-6.1 4.3z"/>
-    <ellipse cx="4.6" cy="10.2" rx="1.9" ry="2.5" transform="rotate(-22 4.6 10.2)"/>
-    <ellipse cx="9.1" cy="5.6" rx="2" ry="2.7" transform="rotate(-8 9.1 5.6)"/>
-    <ellipse cx="14.9" cy="5.6" rx="2" ry="2.7" transform="rotate(8 14.9 5.6)"/>
-    <ellipse cx="19.4" cy="10.2" rx="1.9" ry="2.5" transform="rotate(22 19.4 10.2)"/>
+    <path d="M12 21.4c-2.2 0-3.2-1.1-4.5-1.1-1.7 0-2.8-1.1-2.4-2.9.6-2.5 3.5-5.2 6.9-5.2s6.3 2.7 6.9 5.2c.4 1.8-.7 2.9-2.4 2.9-1.3 0-2.3 1.1-4.5 1.1z"/>
+    <ellipse cx="5.4" cy="10.4" rx="1.8" ry="2.3" transform="rotate(-18 5.4 10.4)"/>
+    <ellipse cx="9.6" cy="6.9" rx="1.8" ry="2.4" transform="rotate(-6 9.6 6.9)"/>
+    <ellipse cx="14.4" cy="6.9" rx="1.8" ry="2.4" transform="rotate(6 14.4 6.9)"/>
+    <ellipse cx="18.6" cy="10.4" rx="1.8" ry="2.3" transform="rotate(18 18.6 10.4)"/>
   </symbol>
   <symbol id="heart" viewBox="0 0 24 24">
     <path d="M12 21c-.5 0-7.6-4.6-9.6-9.2C1 8.5 3.1 4.6 6.7 4.6c2.2 0 3.9 1.3 5.3 3.2 1.4-1.9 3.1-3.2 5.3-3.2 3.6 0 5.7 3.9 4.3 7.2C19.6 16.4 12.5 21 12 21z"/>
@@ -196,10 +196,6 @@
         <li><a href="mailto:zyang23&#64;wm.edu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Email</a></li>
         <li><a href="files/CV.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>CV (PDF)</a></li>
         <li><a href="https://github.com/ruayz"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.4 5.5l-2.8 13"/></svg>GitHub</a></li>
-      </ul>
-      <!-- the email address as text, so it can be copied (the Copy button appears only with JavaScript) -->
-      <ul class="email-list" role="list" aria-label="Email address">
-        <li class="email-line"><span class="email-text" id="email-wm">zyang23&#64;wm.edu</span><button class="copy-btn" type="button" aria-describedby="email-wm" hidden>Copy</button></li>
       </ul>
     </div>
   </section>
@@ -419,17 +415,17 @@
     </a>
   </div>
 
-  <!-- Screen readers hear short status messages from here (copy email, pet the dog) -->
+  <!-- Screen readers hear short status messages from here (pet the cat) -->
   <p class="sr-only" aria-live="polite" id="live-status"></p>
 
 </main>
 
 <footer class="site-footer wrap">
-  <!-- The Bernese Mountain Dog walked along the footer line (the three paw
-       prints) and lay down at the end of it: by day it rests there with its
-       eyes open, after dark it is asleep. Pet it: a heart floats up and its
-       tail thumps (script.js). Without JavaScript it just lies there, and
-       pressing it still shows the heart for a moment (style.css). -->
+  <!-- A felt calico walked along the footer line (the three paw prints) and
+       stopped at the end of it: by day it sits there awake, after dark it is
+       curled up asleep (style.css shows one picture or the other). Pet it: a
+       heart floats up (script.js). Without JavaScript, pressing it still shows
+       the heart for a moment (style.css). -->
   <div class="footer-ground">
     <div class="paw-trail" aria-hidden="true">
       <svg viewBox="0 0 24 24"><use href="#paw"/></svg>
@@ -437,111 +433,9 @@
       <svg viewBox="0 0 24 24"><use href="#paw"/></svg>
     </div>
     <!-- title is both the button's name and its mouse tooltip -->
-    <button class="dog" type="button" title="Pet the dog">
-      <!-- The drawing: lying down, chin resting on its front paw, tail
-           wrapped round (style.css turns it to face the paw prints). Eyes
-           open in light mode, closed (with drifting z's) in dark mode. Now and
-           then it takes a slow breath and, awake, blinks (.is-stirring, set by
-           script.js).
-           The outline: each part is drawn twice, a thick stroke
-           underneath (the <use class="ol"> copies) and the fill on top, so
-           parts that overlap merge into one clean silhouette. -->
-      <svg class="dog-art" viewBox="0 0 196 84" aria-hidden="true" focusable="false">
-        <defs>
-          <clipPath id="s-cp-body"><path d="M40 80C34 72 33.4 58 40.6 47.6C47.6 37.6 60 31 74 29.6C88 28.2 102 30 114 33.4C124 36.2 131 39.6 137 45C142 49.4 145.6 55 147 61C148.4 67.4 147 75 144 82H46C43 82 41.4 81.4 40 80Z"/></clipPath>
-          <clipPath id="s-cp-arm"><path d="M126 72C136 70 152 70 162 72.6C168 74.2 171 77 171.2 79.4C171.4 81.4 170 82 167.4 82H128C124.6 80.6 123.6 74.6 126 72Z"/></clipPath>
-          <clipPath id="s-cp-tail"><path d="M46 50C40 47 32 50 28.6 57C25.4 63.6 25.6 71.4 29 76.6C31.6 80.4 35.6 82 41 82H81C85.6 82 88.8 80 89.4 77C89.8 74 87.6 71.4 84 70.8C81.4 70.4 79 71.4 76.4 71.1C73 70.8 70 71.8 67 71.4C62 71 57.4 72.4 52 71.6C47.4 71 43.6 69.4 41.6 66C39.4 62 40 57.4 46 50Z"/></clipPath>
-          <clipPath id="s-cp-hpaw"><path d="M97.4 75.4C99 72 104.6 70.8 110.4 71.4C115 72 118 74.8 118 78C118 80.6 116.6 82 114 82H100.6C97.6 82 96.4 78.4 97.4 75.4Z"/></clipPath>
-          <clipPath id="s-cp-head"><path d="M158 11C161 4 169 0.4 177 0.4C183.4 0.4 187.4 3 189.2 7.4C190 9.4 191 10.8 193.4 11.4C197.6 12.4 202.4 12.8 206.4 13.6C209.6 14.2 211.4 16.6 211.4 19.6C211.4 23 210.6 25.6 209 27.4C207.6 29 205 30.2 201.6 30.8C197.6 31.6 193 32.6 188 33.6C182 35 176 35.8 170.4 34.6C163.4 33 158.8 26.6 157.4 19C157 16 157.2 13 158 11Z"/></clipPath>
-          <clipPath id="s-cp-noblaze"><path clip-rule="evenodd" d="M-20-20H260V160H-20ZM179-3C183.6 0.4 186.8 4 188.6 7.8C190.2 11 192.6 13.6 194.8 16.2C196.6 18.6 196.2 22 194.2 24.6C192 27.4 188.4 29.6 184 31C179 32.6 173 33.6 167 34.2V57H221V-3Z"/></clipPath>
-        </defs>
-        <ellipse class="ground-shadow" cx="110" cy="82.4" rx="74" ry="2.4"/>
-
-        <!-- far front paw, peeking out ahead -->
-        <g class="far">
-          <use class="ol" href="#s-farpaw"/>
-          <g class="fl"><path id="s-farpaw" d="M165 75.2C169 72.8 176.4 72.6 181 74.8C184.6 76.6 186 79.2 185.2 81.2C184.8 81.8 184 82 183 82H167C164.6 82 163.4 77.6 165 75.2Z"/></g>
-        </g>
-
-        <g class="s-breathe">
-          <use class="ol" href="#s-body"/>
-          <g class="fl">
-            <g id="s-body">
-              <path style="stroke:var(--ol,none);stroke-width:var(--olw,0);stroke-linejoin:round;vector-effect:non-scaling-stroke" d="M40 80C34 72 33.4 58 40.6 47.6C47.6 37.6 60 31 74 29.6C88 28.2 102 30 114 33.4C124 36.2 131 39.6 137 45C142 49.4 145.6 55 147 61C148.4 67.4 147 75 144 82H46C43 82 41.4 81.4 40 80Z"/>
-              <path style="stroke:var(--ol,none);stroke-width:var(--olw,0);stroke-linejoin:round;vector-effect:non-scaling-stroke" d="M42 66C40 52 50 40 66 39C82 38 96 48 97 62C98 72 92 80 82 82H52C46 78 43 72 42 66Z"/>
-            </g>
-          </g>
-          <g clip-path="url(#s-cp-body)">
-            <path style="fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke:var(--dog-sheen);stroke-width:1.3px;opacity:.8" d="M72 33C88 30.8 104 31.6 118 35.6"/>
-            <path style="fill:var(--c-white);stroke:none" d="M135 58C139.4 61.4 141.6 66.6 141.4 71.6C141.2 75.6 139.4 79.4 136.4 82H160V58Z"/>
-          </g>
-          <path style="fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke:var(--bmd-soft);stroke-width:1px" d="M53 44.6C63 38.8 78 38.6 88 46C94.4 51 97.4 58 97 66"/>
-          <path style="fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke:var(--bmd-soft);stroke-width:1px" d="M114.6 47.4C123.4 51.4 129.4 58.6 131 67.4"/>
-          <!-- the bushy tail, wrapped round the rump and forward along the
-               ground, its white tip tucked behind the hind paw; it thumps when petted -->
-          <g class="s-tail">
-            <use class="ol" href="#s-tailg"/>
-            <g class="fl">
-              <g id="s-tailg">
-                <path style="stroke:var(--ol,none);stroke-width:var(--olw,0);stroke-linejoin:round;vector-effect:non-scaling-stroke" d="M46 50C40 47 32 50 28.6 57C25.4 63.6 25.6 71.4 29 76.6C31.6 80.4 35.6 82 41 82H81C85.6 82 88.8 80 89.4 77C89.8 74 87.6 71.4 84 70.8C81.4 70.4 79 71.4 76.4 71.1C73 70.8 70 71.8 67 71.4C62 71 57.4 72.4 52 71.6C47.4 71 43.6 69.4 41.6 66C39.4 62 40 57.4 46 50Z"/>
-                <path style="fill:var(--c-white);stroke:none" clip-path="url(#s-cp-tail)" d="M77.6 64C74.4 69.4 71.8 75 72.4 86H112V64Z"/>
-                <path style="fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke:var(--bmd-soft);stroke-width:1px" d="M34.4 60.6C32.2 67.4 34 74 40.4 77C49 79.2 58 78.8 66.6 77.6"/>
-              </g>
-            </g>
-          </g>
-          <!-- hind paw tucked forward under the belly: a rust sock, white toes -->
-          <use class="ol" href="#s-hpaw"/>
-          <g id="s-hpaw">
-            <path style="fill:var(--c-tan);stroke:var(--ol,none);stroke-width:var(--olw,0);stroke-linejoin:round;vector-effect:non-scaling-stroke" d="M97.4 75.4C99 72 104.6 70.8 110.4 71.4C115 72 118 74.8 118 78C118 80.6 116.6 82 114 82H100.6C97.6 82 96.4 78.4 97.4 75.4Z"/>
-            <path style="fill:var(--c-white);stroke:none" clip-path="url(#s-cp-hpaw)" d="M108.4 66C105.2 70.8 104.4 76.6 106.4 86H128V66Z"/>
-          </g>
-          <path style="fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke:var(--dog-toe);stroke-width:.9px" d="M112.6 82V79.8M115.2 82V80.2"/>
-        </g>
-
-        <!-- front leg stretched out on the line -->
-        <use class="ol" href="#s-leg"/>
-        <g class="fl">
-          <g id="s-leg">
-            <path style="stroke:var(--ol,none);stroke-width:var(--olw,0);stroke-linejoin:round;vector-effect:non-scaling-stroke" d="M126 72C136 70 152 70 162 72.6C168 74.2 171 77 171.2 79.4C171.4 81.4 170 82 167.4 82H128C124.6 80.6 123.6 74.6 126 72Z"/>
-            <path style="fill:var(--c-tan);stroke:none" clip-path="url(#s-cp-arm)" d="M148 60C151 68 152 75 151 86H190V60Z"/>
-            <path style="fill:var(--c-white);stroke:var(--ol,none);stroke-width:var(--olw,0);stroke-linejoin:round;vector-effect:non-scaling-stroke" d="M158 75.6C162 73 170 72.6 175 74.8C179 76.6 180.6 79.2 179.8 81.2C179.4 81.8 178.6 82 177.6 82H160C157.4 82 156.2 78.4 158 75.6Z"/>
-          </g>
-        </g>
-        <path style="fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke:var(--dog-toe);stroke-width:.9px" d="M172.6 82V79.8M175.4 82V80.2"/>
-
-        <!-- the head, chin on the paws (eyes open by day, closed after dark) -->
-        <g class="s-head">
-          <use class="ol" href="#s-headg"/>
-          <g class="fl">
-            <g id="s-headg" transform="translate(-27 40) translate(190 33) scale(1.07) translate(-190 -33)">
-              <path style="fill:none;stroke:var(--ol,none);stroke-width:var(--olw,0);stroke-linejoin:round;vector-effect:non-scaling-stroke" d="M158 11C161 4 169 0.4 177 0.4C183.4 0.4 187.4 3 189.2 7.4C190 9.4 191 10.8 193.4 11.4C197.6 12.4 202.4 12.8 206.4 13.6C209.6 14.2 211.4 16.6 211.4 19.6C211.4 23 210.6 25.6 209 27.4C207.6 29 205 30.2 201.6 30.8C197.6 31.6 193 32.6 188 33.6C182 35 176 35.8 170.4 34.6C163.4 33 158.8 26.6 157.4 19C157 16 157.2 13 158 11Z"/>
-              <path style="fill:var(--c-coat);stroke:none" clip-path="url(#s-cp-noblaze)" d="M158 11C161 4 169 0.4 177 0.4C183.4 0.4 187.4 3 189.2 7.4C190 9.4 191 10.8 193.4 11.4C197.6 12.4 202.4 12.8 206.4 13.6C209.6 14.2 211.4 16.6 211.4 19.6C211.4 23 210.6 25.6 209 27.4C207.6 29 205 30.2 201.6 30.8C197.6 31.6 193 32.6 188 33.6C182 35 176 35.8 170.4 34.6C163.4 33 158.8 26.6 157.4 19C157 16 157.2 13 158 11Z"/>
-              <g clip-path="url(#s-cp-head)">
-                <path style="fill:var(--c-tan);stroke:none" d="M181 17.6C185 16.4 190 17.6 193 20.6C195.4 23 195.6 27 193.4 30C191 33.2 185.6 34.4 181.4 33C178 31.8 176.4 28.4 176.8 24.6C177.2 21 178.4 18.4 181 17.6Z"/>
-                <path style="fill:var(--c-white);stroke:none" d="M179-3C183.6 0.4 186.8 4 188.6 7.8C190.2 11 192.6 13.6 194.8 16.2C196.6 18.6 196.2 22 194.2 24.6C192 27.4 188.4 29.6 184 31C179 32.6 173 33.6 167 34.2V57H221V-3Z"/>
-              </g>
-              <ellipse style="fill:var(--c-tan);stroke:none" cx="183.2" cy="7.6" rx="2.7" ry="1.7" transform="rotate(-14 183.2 7.6)"/>
-              <!-- dark mode: eye closed, a lid line curving down with three small lashes -->
-              <path class="lid" d="M181.2 13.2C183 14.6 185.6 14.6 187.6 13.2M182.4 14.1L181.7 15.4M184.4 14.6L184.2 16M186.4 14.2L186.8 15.5"/>
-              <!-- light mode: eye open, dark brown with a glint (it blinks now and then) -->
-              <g class="eye-open">
-                <ellipse class="eye-iris" cx="184.4" cy="12.9" rx="2.3" ry="2.05"/>
-                <circle class="eye-glint" cx="185.3" cy="12.1" r="0.62"/>
-              </g>
-              <path style="fill:var(--bmd-eye);stroke:none" d="M206.2 13.9C209.6 13.9 211.7 16.3 211.6 19.3C211.5 21.9 209.9 23.5 207.7 23.3C205.5 23.1 204.1 21.1 204.3 18.5C204.5 15.9 205 14.1 206.2 13.9Z"/>
-              <path style="fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke:var(--dog-line);stroke-width:1.3px" d="M209.4 25.8C207 28.6 202 29 196.6 27.6C195.7 27.3 195 26.8 194.4 26.8"/>
-              <path style="fill:var(--bmd-ear);stroke:var(--dog-line);stroke-width:1.4px;stroke-linejoin:round;vector-effect:non-scaling-stroke" d="M167.4 5.8C171.4 4.8 175.6 5.4 177.6 8C179.2 10.2 178.8 14.4 178 18.8C177.2 23.6 175.8 27.6 173.8 30.4C172.4 32.4 169.8 32.4 168.8 30C167 26 166 21 165.6 16C165.2 12 165.6 7.6 167.4 5.8Z"/>
-            </g>
-          </g>
-        </g>
-
-        <!-- the z's are drawn, not text: text inside the button, even hidden,
-             would make screen readers hear its name twice (as name and tooltip) -->
-        <g class="z-group">
-          <path class="z z1" d="M156.6 28H163.2L154.6 35.6H161.4"/>
-          <path class="z z2" d="M168.8 9.8H177.2L166 19.4H174.8"/>
-        </g>
-      </svg>
+    <button class="cat" type="button" title="Pet the cat">
+      <img class="awake" src="images/cat-sit.webp" width="104" height="142" alt="" loading="lazy" decoding="async">
+      <img class="asleep" src="images/cat-sleep.webp" width="130" height="105" alt="" loading="lazy" decoding="async">
       <svg class="heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#heart"/></svg>
     </button>
   </div>

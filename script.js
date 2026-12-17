@@ -1,10 +1,10 @@
 /* Progressive enhancement only: the page is complete without this file.
-   Theme toggle · copy email · the dog in the footer · sticky nav. */
+   Theme toggle · photo gallery · the cat in the footer · sticky nav. */
 (function () {
   "use strict";
 
   var root = document.documentElement;
-  root.classList.add("js");   // tells style.css that this file is running (used by the footer dog)
+  root.classList.add("js");   // tells style.css that this file is running (used by the footer cat)
   var mm = function (q) { return window.matchMedia ? window.matchMedia(q) : { matches: false }; };
   var darkMQ = mm("(prefers-color-scheme: dark)");
   var motionMQ = mm("(prefers-reduced-motion: reduce)");
@@ -27,7 +27,6 @@
   /* ----- Theme toggle ----- */
   var toggle = document.querySelector(".theme-toggle");
   var themeMetas = document.querySelectorAll('meta[name="theme-color"]');
-  var dogBtn = document.querySelector(".dog");   // the footer dog: awake by day, asleep after dark
   var mapImg = document.querySelector(".visitor-map img[data-light]");   // the visitor map (light/dark versions)
 
   function sync() {
@@ -40,8 +39,6 @@
       toggle.setAttribute("aria-pressed", dark ? "true" : "false");
       toggle.title = dark ? "Lights on" : "Lights off";
     }
-    // its title is the dog button's name (and tooltip)
-    if (dogBtn) dogBtn.title = dark ? "Pet the sleeping dog" : "Pet the dog";
     // the visitor map: switch to the dark or light version (fetched once each)
     var want = dark ? "dark" : "light";
     if (mapImg && mapImg.getAttribute("data-shown") !== want) {
@@ -111,7 +108,7 @@
     }
   }
 
-  /* ----- Short messages for screen readers (copy email, pet the dog) ----- */
+  /* ----- Short messages for screen readers (pet the cat) ----- */
   var status = document.getElementById("live-status");
   function announce(msg) {
     if (!status) return;
@@ -120,125 +117,20 @@
     setTimeout(function () { status.textContent = msg; }, 60);
   }
 
-  /* ----- The Bernese lying on the footer line ----- */
-  // While the footer is on screen it takes a slow breath or two (awake it
-  // blinks; asleep its z's drift), lies still for a few seconds, and again:
-  // a few rounds each time you reach the footer, then it just lies there. Pointing at it or reaching it
-  // with Tab brings a couple more breaths. Petting it shows a heart and thumps
-  // its tail, and it stops the rounds for the rest of the visit.
-  // style.css draws all of this, including how long a breath takes; here we
-  // only add and remove its classes.
-  var dog = document.querySelector(".dog");
-  var chest = dog && dog.querySelector(".s-breathe");   // the part that breathes
-  if (chest) {
-    var ROUNDS = 6;     // rounds of breathing each time you reach the footer
-    var seen = false, petted = false, rounds = 0;
-    var breaths = 0, taken = 0, nextTimer = 0, petTimer = 0, saidAt = 0;
-    var now = function () { return Date.now() / 1000; };
-
-    var stopBreathing = function () {
-      clearTimeout(nextTimer);
-      dog.classList.remove("is-stirring");
-      breaths = 0;
-    };
-    // n breaths from now (a breath already under way counts as one)
-    var breathe = function (n) {
-      if (!seen || reduced() || document.hidden) return;
-      clearTimeout(nextTimer);
-      if (!breaths) {
-        taken = 0;
-        void dog.offsetWidth;   // so the first breath starts from the beginning
-        dog.classList.add("is-stirring");
-      }
-      breaths = Math.max(breaths, taken + n);
-      dog.style.setProperty("--breaths", String(breaths));   // style.css plays this many
-    };
-    // Count the breaths as they finish. After the last one: rest a few
-    // seconds, then the next round (one breath or two).
-    chest.addEventListener("animationiteration", function (e) {
-      if (e.target === chest) taken++;   // (not the tail's thump, which sits inside it)
-    });
-    chest.addEventListener("animationend", function (e) {
-      if (e.target !== chest) return;
-      stopBreathing();
-      if (!petted && ++rounds < ROUNDS) {
-        nextTimer = setTimeout(function () { breathe(rounds % 2 ? 1 : 2); }, 6000 + 4000 * Math.random());
-      }
-    });
-
-    // The footer comes into view (or goes away again).
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
-        var e = entries[entries.length - 1];
-        var inView = e.isIntersecting && e.intersectionRatio >= 0.55;
-        if (inView === seen) return;
-        seen = inView;
-        stopBreathing();
-        rounds = 0;
-        if (seen && !petted) breathe(2);
-      }, { threshold: 0.55 }).observe(dog.parentNode);
-    }
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) stopBreathing();
-      else if (!petted && rounds < ROUNDS) breathe(1);
-    });
-
-    dog.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") breathe(2); });
-    dog.addEventListener("focus", function () {
-      var kb = true;
-      try { kb = dog.matches(":focus-visible"); } catch (err) { /* older browser: treat as keyboard */ }
-      if (kb) breathe(2);
-    });
-
-    // Holding Enter down repeats the key; one press is one pet.
-    dog.addEventListener("keydown", function (e) {
+  /* ----- The calico on the footer line (awake by day, asleep after dark) ----- */
+  var cat = document.querySelector(".cat");
+  if (cat) {
+    var catTimer = 0, catSaidAt = 0;
+    cat.addEventListener("keydown", function (e) {
       if (e.repeat && (e.key === "Enter" || e.key === " ")) e.preventDefault();
     });
-    dog.addEventListener("click", function () {
-      petted = true;
-      clearTimeout(nextTimer);
-      dog.classList.remove("is-petted");
-      void dog.offsetWidth;   // restart the heart if it is still floating
-      dog.classList.add("is-petted");
-      clearTimeout(petTimer);
-      petTimer = setTimeout(function () { dog.classList.remove("is-petted"); }, 1700);
-      // pet it again and again and a screen reader hears it at most every 2 seconds
-      if (now() - saidAt > 2) { saidAt = now(); announce(theme() === "dark" ? "The sleeping dog wags its tail." : "The dog wags its tail."); }
-    });
-  }
-
-  /* ----- Copy an email address (one Copy button per address) ----- */
-  // Each button copies the address it is described by (aria-describedby).
-  if (navigator.clipboard && window.isSecureContext) {
-    Array.prototype.forEach.call(document.querySelectorAll(".copy-btn"), function (btn) {
-      var text = document.getElementById(btn.getAttribute("aria-describedby"));
-      if (!text) return;
-      btn.hidden = false;
-      var timer = 0;
-      btn.addEventListener("click", function () {
-        var done = function (ok) {
-          btn.textContent = ok ? "Copied!" : "Select & copy";
-          btn.classList.toggle("is-done", ok);
-          if (!ok) {
-            var range = document.createRange();
-            range.selectNodeContents(text);
-            var sel = window.getSelection();
-            sel.removeAllRanges();
-            sel.addRange(range);
-          }
-          announce(ok ? "Email address copied."
-                      : "Couldn't copy automatically. The address is selected; press Ctrl+C or ⌘C.");
-          clearTimeout(timer);
-          timer = setTimeout(function () {
-            btn.textContent = "Copy";
-            btn.classList.remove("is-done");
-          }, 1800);
-        };
-        navigator.clipboard.writeText(text.textContent.trim()).then(
-          function () { done(true); },
-          function () { done(false); }
-        );
-      });
+    cat.addEventListener("click", function () {
+      cat.classList.remove("is-petted");
+      void cat.offsetWidth;   // restart the heart if it is still floating
+      cat.classList.add("is-petted");
+      clearTimeout(catTimer);
+      catTimer = setTimeout(function () { cat.classList.remove("is-petted"); }, 1700);
+      if (Date.now() - catSaidAt > 2000) { catSaidAt = Date.now(); announce(theme() === "dark" ? "The cat purrs in its sleep." : "The cat purrs."); }
     });
   }
 
