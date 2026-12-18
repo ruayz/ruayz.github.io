@@ -1,18 +1,20 @@
 # Zhi Yang · 个人主页 (ruayz.github.io)
 
 A plain static site: `index.html` (content), `style.css` (look), `script.js`
-(optional extras: theme switch, photo gallery, sticky nav, and the calico at
-the bottom of the page).
+(optional extras: theme switch, photo gallery, sticky nav, the calico at
+the bottom of the page, and the paw prints at its sides).
 No build step. Push to GitHub and Pages serves it. `.nojekyll` must stay.
 
 ```
 index.html      all the text: bio, publications, projects, …
 style.css       colours, fonts, layout
-script.js       small interactions (theme switch, gallery, nav, the cat)
+script.js       small interactions (theme switch, gallery, nav, the cat, the paw prints)
 favicon.svg     browser-tab icon (Bernese face)
 404.html        shown for missing pages (e.g. old links from the previous site)
 images/         profile.jpg / crim-dell.jpg (480×524, the hero photos) and their 400-wide copies;
-                cat-sit.webp / cat-sleep.webp (the calico on the footer line, awake / asleep)
+                cat-sit.webp / cat-sleep.webp (the calico on the footer line, awake / asleep);
+                pub-*.webp (the figure beside each paper, 720px wide) and pub-*-large.webp
+                (the same figure about 1600px wide, shown when it is clicked)
 files/          CV.pdf, paper and slide PDFs
 ```
 
@@ -38,6 +40,17 @@ Things to change:
 - title, authors (keep `<strong class="me">Zhi Yang</strong>` so your name is
   emphasised), venue, one-line summary
 - links: put PDFs in `files/` and link them as `files/your_paper.pdf`
+- the figure on the left: a picture from the paper (an overview figure works
+  best; wide figures look best), saved in `images/` twice:
+  `pub-short-name.webp`, 720px wide, and `pub-short-name-large.webp`, about
+  1600px wide (clicking the figure shows this one, as big as the window
+  allows). Put the small one's height in `height="…"` (for a 720px-wide
+  picture that is its real height) and say what it shows in `alt="…"`. No
+  figure: delete the `<figure …>` line and the text uses the full width.
+  Every card is twice as wide as tall (`aspect-ratio: 2 / 1` in `style.css`);
+  a figure of another shape is shrunk to fit, nothing is cut off. On phones
+  the figure sits above the text. Card width: `--pub-fig-w` in `style.css`
+  (264px on big screens, 220px on medium, 180px on tablets).
 
 ## 添加项目 · Add a research project
 
@@ -46,8 +59,8 @@ to the top of the list. Every project shows one status pill:
 `<span class="pill pill-live">Ongoing</span>`, or once it has ended
 `<span class="pill">Concluded</span>`. A thesis also gets
 `<span class="pill pill-note">M.Eng. thesis</span>`. Link to a paper on this
-page (Publications is below Projects, hence the ↓) instead of repeating its title:
-`<a class="meta-link" href="#pub-short-name">Paper (VENUE 2026)<span aria-hidden="true"> ↓</span></a>`.
+page (Publications is above Projects, hence the ↑) instead of repeating its title:
+`<a class="meta-link" href="#pub-short-name">Paper (VENUE 2026)<span aria-hidden="true"> ↑</span></a>`.
 
 ## 添加奖项 / 助教 / 学位 · Add an award, a teaching entry or a degree
 
@@ -153,6 +166,27 @@ JavaScript off, pressing it still shows the heart for a moment.
   only the cat, delete the `<button class="cat" …>…</button>`; only the paw
   prints, the `<div class="paw-trail" …>…</div>`.
 
+## 爪印 · Paw prints
+
+On wide screens (1280px and wider) a cat and a dog have walked down the empty
+space at the sides of the page: five short trails of faint paw prints, the
+cat's small and round, the dog's bigger with claw marks. In one place they
+walk side by side. Each print fades in as it scrolls into view; with "reduce
+motion" switched on they are simply there. Narrower screens have no room at
+the sides, so they show none.
+
+- **Where they walk:** the list `WALKS` in `script.js`. Each line is one trail:
+  the section it starts beside, `left` or `right`, how far into the margin
+  (px), how far below the top of that section (px), `cat` or `dog`, the
+  direction (180 = straight down), the number of prints and how much it turns
+  at each step. Delete a line to remove that trail; copy one to add a trail.
+- **How strong:** `--paw-o` with the theme colours at the top of `style.css`
+  (0.27 light, 0.3 dark; 0 = invisible).
+- **The shapes:** `<symbol id="paw">` (cat) and `<symbol id="dogpaw">` (dog)
+  at the top of `index.html`.
+- **Remove them all:** delete every line inside `WALKS` (keep `var WALKS = [`
+  and `];`).
+
 ## 访客地图 · Visitor map
 
 The world map at the end of the page comes from **MapMyVisitors** (account:
@@ -195,6 +229,10 @@ be changed in the image version). In `index.html`, search for `visitor-map`.
   change a dark colour in both places.
 - Everything works with JavaScript turned off (the theme switch is then
   hidden, and the cat just sleeps at the end of the line).
-- **Email**: the "Email" link at the top of `index.html` opens the W&M address
-  (search `mailto:`; `&#64;` is the @, written that way to slow down spam bots).
+- **Email, CV, GitHub, LinkedIn**: the four icons under your name (`<ul class="contact">`
+  in `index.html`). The envelope opens the W&M address (search `mailto:`;
+  `&#64;` is the @, written that way to slow down spam bots). To add one, e.g.
+  Google Scholar, copy a `<li>…</li>` and change the link, the `title="…"`
+  (shown on hover), the hidden `<span class="sr-only">…</span>` name and the
+  `<svg>` icon (any 24×24 icon; it takes the text colour).
 - Respecting "reduce motion": all animation stops if the visitor asks for it.
