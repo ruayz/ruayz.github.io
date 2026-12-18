@@ -38,6 +38,8 @@
   --cat-awake: block;
   --cat-asleep: none;
   --cat-heart-x: 56%;      /* the heart over its head */
+  --paw-o: 0.27;           /* the paw prints at the sides of the page (0 = invisible, 1 = full colour) */
+  --fig-dim: none;         /* paper figures are white; the dark theme dims them a little */
 
   --display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --serif: "Newsreader", "Iowan Old Style", Charter, "Palatino Linotype", Georgia, serif;
@@ -85,6 +87,8 @@
     --cat-awake: none;
     --cat-asleep: block;
     --cat-heart-x: 30%;
+    --paw-o: 0.3;
+    --fig-dim: brightness(0.88);
   }
 }
 
@@ -113,6 +117,8 @@
   --cat-awake: none;
   --cat-asleep: block;
   --cat-heart-x: 30%;
+  --paw-o: 0.3;
+  --fig-dim: brightness(0.88);
 }
 
 /* ---------- Base ---------- */
@@ -366,31 +372,23 @@ h1 .cjk {
   box-decoration-break: clone;
   color: var(--ink);
 }
+/* Email, CV and GitHub as icons. Each sits in a 40px round button (easy to
+   tap); the -8px lines the first icon up with the text above it. */
 .contact {
-  display: grid;
-  grid-template-columns: repeat(3, max-content);
-  gap: 2px 22px;
-  margin-top: 1.15rem;
+  display: flex;
+  gap: 4px;
+  margin: 0.9rem 0 0 -8px;
 }
 .contact a {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 4px 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
   color: var(--ink);
-  font: 500 0.9rem/1.2 var(--sans);
-  text-decoration: none;
 }
-.contact a:hover { color: var(--accent); }
-.contact svg {
-  width: 17px;
-  height: 17px;
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
+.contact a:hover { color: var(--accent); background: var(--accent-tint); }
+.contact svg { width: 24px; height: 24px; fill: currentColor; }
 
 /* ---------- Photo: rounded frame + tinted tile ---------- */
 .hero-figure {
@@ -628,6 +626,49 @@ h3 {
 .pub { padding: 1.5rem 0; }
 .pub:first-child { padding-top: 0.2rem; }
 .pub + .pub { border-top: 1px solid var(--rule); }
+/* A figure from the paper on the left, the text beside it. Its width is
+   --pub-fig-w (set per screen size: here, under "Wide screens" and in the
+   820px block); on phones the figure sits above the text. Every card has the
+   same shape (aspect-ratio, 2 / 1 = twice as wide as tall); a figure of
+   another shape is shrunk to fit inside it, nothing is cut off. */
+.pub:has(> .pub-fig) {
+  --pub-fig-w: 220px;
+  display: grid;
+  grid-template-columns: var(--pub-fig-w) minmax(0, 1fr);
+  column-gap: 28px;
+  align-items: start;
+}
+.pub-fig {
+  aspect-ratio: 2 / 1;
+  max-width: 420px;
+  margin: 0.2rem 0 0;
+  padding: 8px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: #FFFFFF;
+  filter: var(--fig-dim);
+}
+.pub-fig img { width: 100%; height: 100%; object-fit: contain; }
+/* Click a figure to see it big (script.js; without JavaScript the link just
+   opens the big picture). A small magnifier in the corner shows on hover,
+   and always on touch screens. */
+.pub-fig:has(.pub-zoom:hover) { border-color: var(--accent-line); }
+.pub-zoom { position: relative; display: block; height: 100%; cursor: zoom-in; }
+.pub-zoom::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(29, 34, 48, 0.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='m15 15 4.5 4.5M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E") center / 15px no-repeat;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.pub-zoom:hover::after,
+.pub-zoom:focus-visible::after { opacity: 1; }
+@media (hover: none) { .pub-zoom::after { opacity: 0.6; } }
 
 .pub-badges {
   display: flex;
@@ -928,7 +969,97 @@ html:not(.js) .cat:active .heart { opacity: 1; transition: none; }
   h1 { margin-top: 0; font-size: 2.7rem; }
   .tagline { font-size: 1.04rem; }
   .about { margin-top: clamp(1.75rem, 5vw, 3rem); } /* first paragraph level with the photo */
+  .pub:has(> .pub-fig) { --pub-fig-w: 264px; column-gap: 36px; }
 }
+
+/* ---------- Paw prints: a cat and a dog walked past ----------
+   script.js draws them in the page margins (the list of walks is WALKS
+   there). They need room at the sides, so only screens 1280px and wider
+   show them. How strong they look: --paw-o with the theme colours at the top. */
+.paw-walk {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.paw-print {
+  position: absolute;
+  max-width: none;
+  fill: var(--accent);
+  opacity: calc(var(--a) * var(--paw-o));
+}
+@media screen and (min-width: 1280px) {
+  main > section { position: relative; }   /* the walks are placed from the top of a section */
+}
+@media not screen and (min-width: 1280px) {
+  .paw-walk { display: none; }
+}
+/* as you scroll, each print fades in when it comes into view (script.js) */
+.paws-reveal .paw-print { transition: opacity 0.6s ease, scale 0.6s ease; }
+.paws-reveal .paw-print:not(.is-in) { opacity: 0; scale: 0.6; }
+
+/* ---------- The big figure: opens when a paper figure is clicked ----------
+   script.js builds it: the paper's title and a close button on top, the
+   figure below, as large as the window allows. Click anywhere or press Esc
+   to close. */
+.lightbox {
+  width: fit-content;
+  max-width: min(94vw, 1240px);
+  max-height: 94vh;
+  padding: 10px 16px 16px;
+  border: 0;
+  border-radius: 14px;
+  background: #FFFFFF;
+  filter: var(--fig-dim);
+  color: #1D2230;
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  cursor: zoom-out;
+}
+.lightbox::backdrop { background: rgba(17, 23, 38, 0.74); }
+:root:has(.lightbox[open]) { overflow: hidden; }   /* the page stays put behind it */
+.lightbox-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 0;
+  min-width: 100%;          /* as wide as the figure, never wider */
+  margin-bottom: 8px;
+}
+.lightbox-title {
+  flex: 1;
+  color: #4A5060;
+  font: 500 0.875rem/1.4 var(--sans);
+}
+.lightbox-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-right: -6px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(29, 34, 48, 0.07);
+  color: #1D2230;
+  cursor: pointer;
+}
+.lightbox-close:hover { background: rgba(29, 34, 48, 0.14); }
+.lightbox-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.lightbox-img {
+  display: block;
+  /* the largest size that fits the window, keeping the figure's shape (--ar) */
+  width: min(1600px, calc(min(94vw, 1240px) - 32px), calc((94vh - 70px) * var(--ar, 2)));
+  max-width: none;
+  height: auto;
+  aspect-ratio: var(--ar, 2);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox[open] { animation: lightbox-in 0.2s ease-out; }
+  .lightbox[open]::backdrop { animation: lightbox-fade 0.2s ease-out; }
+}
+@keyframes lightbox-in { from { opacity: 0; transform: scale(0.96); } }
+@keyframes lightbox-fade { from { opacity: 0; } }
 
 /* ---------- Responsive ---------- */
 
@@ -937,6 +1068,7 @@ html:not(.js) .cat:active .heart { opacity: 1; transition: none; }
   :root { --photo-w: clamp(196px, 28vw, 224px); --photo-x: 0px; }
   .hero { column-gap: 40px; }
   .hero-figure::before { transform: rotate(-4deg) translate(-9px, 5px); }
+  .pub:has(> .pub-fig) { --pub-fig-w: 180px; column-gap: 22px; }
 }
 
 /* Phones: stack — name and tagline, then the photo (centred), then the rest */
@@ -962,7 +1094,6 @@ html:not(.js) .cat:active .heart { opacity: 1; transition: none; }
   h1 { font-size: clamp(2.3rem, 11vw, 2.8rem); }
   h1 .cjk { font-size: 0.5em; }
   .tagline { margin-top: 0.85rem; font-size: 1.12rem; }
-  .contact { display: grid; grid-template-columns: repeat(3, max-content); gap: 2px 22px; }
 
   .about { margin-top: 2.25rem; }
   h2 { font-size: 1.42rem; gap: 14px; }
@@ -980,6 +1111,8 @@ html:not(.js) .cat:active .heart { opacity: 1; transition: none; }
   .footer-ground { height: 82px; }
   .cat { --cat-h: 42px; }
   .paw-trail { gap: 12px; }
+  .pub:has(> .pub-fig) { display: block; }
+  .pub-fig { margin: 0 0 1rem; }
 }
 /* Mobile nav: one scrollable row with a soft fade at the edge */
 @media (max-width: 600px) {
@@ -1014,13 +1147,10 @@ html:not(.js) .cat:active .heart { opacity: 1; transition: none; }
   .theme-toggle { margin-right: -6px; }
 }
 
-/* Narrow phones: the kicker goes back to two lines, links wrap freely */
+/* Narrow phones: the kicker goes back to two lines */
 @media (max-width: 379px) {
   .kicker .dot-last { display: none; }
   .kicker-place { display: block; }
-}
-@media (max-width: 359px) {
-  .contact { display: flex; flex-wrap: wrap; gap: 2px 18px; }
 }
 
 /* ---------- Motion preferences ---------- */
@@ -1044,12 +1174,13 @@ html:not(.js) .cat:active .heart { opacity: 1; transition: none; }
   .slide-dots button::before { forced-color-adjust: none; background: GrayText; }
   .slide-dots button[aria-current="true"]::before { background: Highlight; }
   .site-nav a[aria-current="true"] { text-decoration: underline; text-underline-offset: 0.35em; }
+  .paw-walk { display: none; }   /* decoration only */
 }
 
 /* ---------- Print ---------- */
 @media print {
-  .site-header, .footer-ground, .skip-link { display: none !important; }
-  .hero-figure::before, .slide-dots, .slide-arrow { display: none !important; }
+  .site-header, .footer-ground, .skip-link, .paw-walk { display: none !important; }
+  .hero-figure::before, .slide-dots, .slide-arrow, .pub-zoom::after, .lightbox { display: none !important; }
   .slides { overflow: hidden; }
   .footer-row { border-top-color: #999; }
   body { background: #fff; color: #000; }

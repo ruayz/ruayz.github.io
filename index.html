@@ -33,10 +33,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500,50&amp;family=Newsreader:ital,wght@0,400..600;1,400&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=14">
 
 <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<script src="script.js?v=12" defer></script>
+<script src="script.js?v=14" defer></script>
 
 <script type="application/ld+json">
 {
@@ -83,6 +83,7 @@
   ],
   "sameAs": [
     "https://github.com/ruayz",
+    "https://www.linkedin.com/in/zhi-yang-4b67a1345/",
     "https://orcid.org/0009-0000-8725-1125",
     "https://cdsp.wm.edu/data-science/people/grad-students/zhi-yang.php"
   ]
@@ -101,6 +102,15 @@
     <ellipse cx="14.4" cy="6.9" rx="1.8" ry="2.4" transform="rotate(6 14.4 6.9)"/>
     <ellipse cx="18.6" cy="10.4" rx="1.8" ry="2.3" transform="rotate(18 18.6 10.4)"/>
   </symbol>
+  <!-- a dog's paw: a wider pad, longer toes and four little claw marks -->
+  <symbol id="dogpaw" viewBox="0 0 24 24">
+    <path d="M12 22.6c-2.6 0-3.7-1.2-5.2-1.2-2 0-3.2-1.3-2.7-3.3.8-3 3.9-6 7.9-6s7.1 3 7.9 6c.5 2-.7 3.3-2.7 3.3-1.5 0-2.6 1.2-5.2 1.2z"/>
+    <ellipse cx="4.3" cy="10.9" rx="1.8" ry="2.7" transform="rotate(-24 4.3 10.9)"/>
+    <ellipse cx="9.3" cy="6.6" rx="1.9" ry="2.9" transform="rotate(-8 9.3 6.6)"/>
+    <ellipse cx="14.7" cy="6.6" rx="1.9" ry="2.9" transform="rotate(8 14.7 6.6)"/>
+    <ellipse cx="19.7" cy="10.9" rx="1.8" ry="2.7" transform="rotate(24 19.7 10.9)"/>
+    <path d="M2.6 7.7l-.2-2.2 1.5 1.6zM8.5 3.1l.3-2.3 1 2.1zM15.5 3.1l-.3-2.3-1 2.1zM21.4 7.7l.2-2.2-1.5 1.6z"/>
+  </symbol>
   <symbol id="heart" viewBox="0 0 24 24">
     <path d="M12 21c-.5 0-7.6-4.6-9.6-9.2C1 8.5 3.1 4.6 6.7 4.6c2.2 0 3.9 1.3 5.3 3.2 1.4-1.9 3.1-3.2 5.3-3.2 3.6 0 5.7 3.9 4.3 7.2C19.6 16.4 12.5 21 12 21z"/>
   </symbol>
@@ -110,8 +120,8 @@
   <div class="wrap header-inner">
     <nav class="site-nav" aria-label="Sections">
       <ul>
-        <li><a href="#projects">Projects</a></li>
         <li><a href="#publications">Publications</a></li>
+        <li><a href="#projects">Projects</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#honors">Honors</a></li>
         <li><a href="#teaching">Teaching</a></li>
@@ -192,10 +202,13 @@
     </div>
 
     <div class="hero-body">
+      <!-- Icons only: the name of each link is in its title="" (shown on hover) and in the
+           hidden <span class="sr-only"> (read out by screen readers). -->
       <ul class="contact" role="list" aria-label="Contact and profiles">
-        <li><a href="mailto:zyang23&#64;wm.edu"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Email</a></li>
-        <li><a href="files/CV.pdf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>CV (PDF)</a></li>
-        <li><a href="https://github.com/ruayz"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.4 5.5l-2.8 13"/></svg>GitHub</a></li>
+        <li><a href="mailto:zyang23&#64;wm.edu" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><mask id="ic-mail-cut"><rect width="24" height="24" fill="#fff"/><path d="m4 7.6 8 5.9 8-5.9" fill="none" stroke="#000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><rect x="2" y="4.5" width="20" height="15" rx="2.6" mask="url(#ic-mail-cut)"/></svg><span class="sr-only">Email</span></a></li>
+        <li><a href="files/CV.pdf" title="CV (PDF)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><mask id="ic-cv-cut"><rect width="24" height="24" fill="#fff"/><path d="M14.6 1.6v4.6c0 .9.7 1.6 1.6 1.6h4.6" fill="none" stroke="#000" stroke-width="1.5"/><text x="12" y="17.9" text-anchor="middle" font-family="ui-sans-serif, -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="7.6" font-weight="800" letter-spacing="-0.2" fill="#000">CV</text></mask></defs><path d="M6.2 1.8h8.6l5.4 5.4v12.6a2.4 2.4 0 0 1-2.4 2.4H6.2a2.4 2.4 0 0 1-2.4-2.4V4.2a2.4 2.4 0 0 1 2.4-2.4Z" mask="url(#ic-cv-cut)"/></svg><span class="sr-only">CV (PDF)</span></a></li>
+        <li><a href="https://github.com/ruayz" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="sr-only">GitHub</span></a></li>
+        <li><a href="https://www.linkedin.com/in/zhi-yang-4b67a1345/" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><mask id="ic-in-cut"><rect width="24" height="24" fill="#fff"/><g fill="#000"><circle cx="7.55" cy="7.35" r="1.6"/><rect x="6.2" y="10" width="2.7" height="8.2" rx="0.3"/><path d="M10.85 18.2V10h2.6v1.15c.55-.85 1.6-1.4 2.85-1.4 2.15 0 3.25 1.35 3.25 3.8v4.65h-2.7v-4.25c0-1.15-.45-1.8-1.4-1.8-1.05 0-1.9.7-1.9 1.95v4.1Z"/></g></mask></defs><rect x="2.5" y="2.5" width="19" height="19" rx="3" mask="url(#ic-in-cut)"/></svg><span class="sr-only">LinkedIn</span></a></li>
       </ul>
     </div>
   </section>
@@ -239,6 +252,73 @@
   </section>
 
 
+  <section id="publications" aria-labelledby="pubs-title">
+    <h2 id="pubs-title">Publications</h2>
+    <!-- To add a paper: copy this block to the TOP of the list and edit it. Give it a short, unique id.
+         The figure on the left: a picture from the paper, saved twice: images/pub-short-name.webp,
+         720px wide (put its height in height=""), and images/pub-short-name-large.webp, about
+         1600px wide, shown when it is clicked. No figure: delete the <figure> line.
+         <li class="pub" id="pub-short-name">
+           <figure class="pub-fig"><a class="pub-zoom" href="images/pub-short-name-large.webp"><img src="images/pub-short-name.webp" width="720" height="300" alt="What the figure shows" loading="lazy" decoding="async"><span class="sr-only"> (enlarge)</span></a></figure>
+           <div class="pub-body">
+             <p class="pub-badges"><span class="badge">VENUE 2026</span></p>
+             <h3 class="pub-title">Paper Title</h3>
+             <p class="pub-authors"><strong class="me">Zhi Yang</strong>, Co-author One, Co-author Two</p>
+             <p class="pub-venue">Full venue name, 2026.</p>
+             <p class="pub-summary">One-sentence summary.</p>
+             <p class="pub-links"><a href="https://doi.org/10.xxxx/your-paper">Paper</a><a href="https://github.com/ruayz/repo">Code</a></p>
+           </div>
+         </li>
+         For a preprint use: <span class="badge badge-preprint">Preprint</span><span class="pub-year">2026</span>
+    -->
+    <ol class="pubs" role="list">
+      <li class="pub" id="pub-streaming-tax">
+        <figure class="pub-fig"><a class="pub-zoom" href="images/pub-streaming-tax-large.webp"><img src="images/pub-streaming-tax.webp" width="720" height="296" alt="Study overview: six streaming models are paired with their five offline parents and compared offline and in native streaming, then the gaps are diagnosed and addressed with targeted interventions." loading="lazy" decoding="async"><span class="sr-only"> (enlarge)</span></a></figure>
+        <div class="pub-body">
+          <p class="pub-badges"><span class="badge badge-preprint">Preprint</span><span class="pub-year">2026</span></p>
+          <h3 class="pub-title">Streaming Tax: Can Streaming VLMs Replace Their Offline Parents?</h3>
+          <p class="pub-authors"><strong class="me">Zhi Yang</strong>, Junzhou Chen, Jindong Wang</p>
+          <p class="pub-venue">arXiv preprint arXiv:2611.33474, 2026</p>
+          <p class="pub-summary">By pairing streaming VLMs with their offline parents on 15 benchmarks spanning understanding, trustworthiness, and generalization, we expose a “streaming tax” on offline tasks, trace it to two stages (streaming adaptation and the native streaming protocol), and introduce Stream++, a training-free plugin that narrows the gap.</p>
+          <p class="pub-links"><a href="https://arxiv.org/abs/2611.33474">arXiv</a><a href="https://github.com/AIFrontierLab/Streaming-tax">Code</a></p>
+        </div>
+      </li>
+      <li class="pub" id="pub-fair-privacy">
+        <figure class="pub-fig"><a class="pub-zoom" href="images/pub-fair-privacy-large.webp"><img src="images/pub-fair-privacy.webp" width="720" height="285" alt="PA-LOOA audits one sample at a time; PA-ALOOA audits m samples at once by randomly including or leaving out each of them." loading="lazy" decoding="async"><span class="sr-only"> (enlarge)</span></a></figure>
+        <div class="pub-body">
+          <p class="pub-badges"><span class="badge badge-preprint">Preprint</span><span class="pub-year">2025</span></p>
+          <h3 class="pub-title">On the Fairness of Privacy Protection: Measuring and Mitigating the Disparity of Group Privacy Risk for Differentially Private Machine Learning</h3>
+          <p class="pub-authors"><strong class="me">Zhi Yang</strong>, Changwu Huang, Ke Tang, Xin Yao</p>
+          <p class="pub-venue">arXiv preprint arXiv:2510.09114, 2025</p>
+          <p class="pub-summary">Introduces a membership inference game that efficiently audits worst-case privacy risk to measure privacy-risk disparities across groups, and an adaptive group-specific gradient clipping strategy for <span class="nowrap">DP-SGD</span> that reduces them.</p>
+          <p class="pub-links"><a href="https://arxiv.org/abs/2510.09114">arXiv</a></p>
+        </div>
+      </li>
+      <li class="pub" id="pub-iconip">
+        <figure class="pub-fig"><a class="pub-zoom" href="images/pub-iconip-large.webp"><img src="images/pub-iconip.webp" width="720" height="352" alt="Top: the data is split into groups a and b, each trains its own copy of the model, and the weights are averaged. Bottom: changing the labels of points near the decision boundary." loading="lazy" decoding="async"><span class="sr-only"> (enlarge)</span></a></figure>
+        <div class="pub-body">
+          <p class="pub-badges"><span class="badge">ICONIP 2024</span></p>
+          <h3 class="pub-title">Towards Private and Fair Machine Learning: Group-Specific Differentially Private Stochastic Gradient Descent with Threshold Optimization</h3>
+          <p class="pub-authors"><strong class="me">Zhi Yang</strong>, Changwu Huang, Xin Yao</p>
+          <p class="pub-venue">International Conference on Neural Information Processing (ICONIP), 2024, pp. 66–80. Springer Nature Singapore.</p>
+          <p class="pub-summary">A group-specific <span class="nowrap">DP-SGD</span> training framework combined with classification threshold optimization that jointly reduces accuracy disparities and achieves outcome fairness under differential privacy.</p>
+          <p class="pub-links"><a href="https://link.springer.com/chapter/10.1007/978-981-96-6582-2_5">Paper</a><a href="files/slide_iconip.pdf">Slides</a><a href="https://github.com/ruayz/gs-dpsgd-to">Code</a></p>
+        </div>
+      </li>
+      <li class="pub" id="pub-icann">
+        <figure class="pub-fig"><a class="pub-zoom" href="images/pub-icann-large.webp"><img src="images/pub-icann.webp" width="720" height="223" alt="ExFS loop: train the model and evaluate its fairness; if it falls short, explain the unfairness with feature attributions, remove those features and train again." loading="lazy" decoding="async"><span class="sr-only"> (enlarge)</span></a></figure>
+        <div class="pub-body">
+          <p class="pub-badges"><span class="badge">ICANN 2023</span></p>
+          <h3 class="pub-title">An Explainable Feature Selection Approach for Fair Machine Learning</h3>
+          <p class="pub-authors"><strong class="me">Zhi Yang</strong>, Ziming Wang, Changwu Huang, Xin Yao</p>
+          <p class="pub-venue">International Conference on Artificial Neural Networks (ICANN), 2023, pp. 75–86. Springer Nature Switzerland.</p>
+          <p class="pub-summary">ExFS improves outcome fairness by recursively removing features that contribute to unfairness, guided by feature attribution explanations of model predictions.</p>
+          <p class="pub-links"><a href="https://link.springer.com/chapter/10.1007/978-3-031-44198-1_7">Paper</a><a href="files/slide_icann.pdf">Slides</a></p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
   <section id="projects" aria-labelledby="projects-title">
     <h2 id="projects-title">Research projects</h2>
     <!-- To add a project: copy this block to the TOP of the list and edit it.
@@ -249,14 +329,13 @@
          </li>
          Every project shows one status: Ongoing, or once it has ended <span class="pill">Concluded</span>.
          Thesis?  also add <span class="pill pill-note">M.Eng. thesis</span>.
-         Has a paper below?  add <a class="meta-link" href="#pub-short-name">Paper (VENUE 2026)<span aria-hidden="true"> ↓</span></a>
-         Past work with a paper below can use the short form (class="entry entry-compact", no description).
+         Has a paper above?  add <a class="meta-link" href="#pub-short-name">Paper (VENUE 2026)<span aria-hidden="true"> ↑</span></a>
+         Past work with a paper above can use the short form (class="entry entry-compact", no description).
     -->
     <ul class="entries" role="list">
       <li class="entry" id="proj-streaming-multimodal">
         <div class="entry-head"><h3>Streaming Tax: Can Streaming VLMs Replace Their Offline Parents?</h3><p class="when">Sep 2026 – Nov 2026</p></div>
-        <p class="entry-meta"><span class="pill">Concluded</span><a class="meta-link" href="#pub-streaming-tax">Paper (preprint, 2026)<span aria-hidden="true"> ↓</span></a><a class="meta-link" href="https://github.com/AIFrontierLab/Streaming-tax">Code</a></p>
-        <p class="entry-body">Investigated whether streaming VLMs can replace the offline models they were post-trained from. Compared six streaming models with their offline parents across understanding, trustworthiness, and generalization on 15 benchmarks, and found a gap between preserving offline capability and being a practical replacement: streaming adaptation shifts trustworthy behavior even when understanding is largely preserved, and the native streaming protocol adds further losses. Proposed Stream++, a training-free plugin that improves streaming VLMs on offline tasks.</p>
+        <p class="entry-meta"><span class="pill">Concluded</span><a class="meta-link" href="#pub-streaming-tax">Paper (preprint, 2026)<span aria-hidden="true"> ↑</span></a><a class="meta-link" href="https://github.com/AIFrontierLab/Streaming-tax">Code</a></p>
       </li>
       <li class="entry" id="proj-visual-redundancy">
         <div class="entry-head"><h3>Impact of Visual Redundancy on Multimodal Reasoning</h3><p class="when">Jan 2026 – May 2026</p></div>
@@ -275,66 +354,17 @@
       </li>
       <li class="entry entry-compact" id="proj-fair-privacy">
         <div class="entry-head"><h3>Fair Privacy</h3><p class="when">Nov 2024 – May 2025</p></div>
-        <p class="entry-meta"><span class="pill">Concluded</span><span class="pill pill-note">M.Eng. thesis</span><a class="meta-link" href="#pub-fair-privacy">Paper (preprint, 2025)<span aria-hidden="true"> ↓</span></a></p>
+        <p class="entry-meta"><span class="pill">Concluded</span><span class="pill pill-note">M.Eng. thesis</span><a class="meta-link" href="#pub-fair-privacy">Paper (preprint, 2025)<span aria-hidden="true"> ↑</span></a></p>
       </li>
       <li class="entry entry-compact" id="proj-fairness-privacy">
         <div class="entry-head"><h3>Fairness &amp; Privacy</h3><p class="when">Mar 2024 – Jul 2024</p></div>
-        <p class="entry-meta"><span class="pill">Concluded</span><span class="pill pill-note">M.Eng. thesis</span><a class="meta-link" href="#pub-iconip">Paper (ICONIP 2024)<span aria-hidden="true"> ↓</span></a></p>
+        <p class="entry-meta"><span class="pill">Concluded</span><span class="pill pill-note">M.Eng. thesis</span><a class="meta-link" href="#pub-iconip">Paper (ICONIP 2024)<span aria-hidden="true"> ↑</span></a><a class="meta-link" href="https://github.com/ruayz/gs-dpsgd-to">Code</a></p>
       </li>
       <li class="entry entry-compact" id="proj-explainability-fairness">
         <div class="entry-head"><h3>Explainability &amp; Fairness</h3><p class="when">Feb 2023 – Jun 2023</p></div>
-        <p class="entry-meta"><span class="pill">Concluded</span><span class="pill pill-note">B.Eng. thesis</span><a class="meta-link" href="#pub-icann">Paper (ICANN 2023)<span aria-hidden="true"> ↓</span></a></p>
+        <p class="entry-meta"><span class="pill">Concluded</span><span class="pill pill-note">B.Eng. thesis</span><a class="meta-link" href="#pub-icann">Paper (ICANN 2023)<span aria-hidden="true"> ↑</span></a></p>
       </li>
     </ul>
-  </section>
-
-  <section id="publications" aria-labelledby="pubs-title">
-    <h2 id="pubs-title">Publications</h2>
-    <!-- To add a paper: copy this block to the TOP of the list and edit it. Give it a short, unique id.
-         <li class="pub" id="pub-short-name">
-           <p class="pub-badges"><span class="badge">VENUE 2026</span></p>
-           <h3 class="pub-title">Paper Title</h3>
-           <p class="pub-authors"><strong class="me">Zhi Yang</strong>, Co-author One, Co-author Two</p>
-           <p class="pub-venue">Full venue name, 2026.</p>
-           <p class="pub-summary">One-sentence summary.</p>
-           <p class="pub-links"><a href="https://doi.org/10.xxxx/your-paper">Paper</a><a href="https://github.com/ruayz/repo">Code</a></p>
-         </li>
-         For a preprint use: <span class="badge badge-preprint">Preprint</span><span class="pub-year">2026</span>
-    -->
-    <ol class="pubs" role="list">
-      <li class="pub" id="pub-streaming-tax">
-        <p class="pub-badges"><span class="badge badge-preprint">Preprint</span><span class="pub-year">2026</span></p>
-        <h3 class="pub-title">Streaming Tax: Can Streaming VLMs Replace Their Offline Parents?</h3>
-        <p class="pub-authors"><strong class="me">Zhi Yang</strong>, Junzhou Chen, Jindong Wang</p>
-        <p class="pub-venue">arXiv preprint arXiv:2611.33474, 2026</p>
-        <p class="pub-summary">By pairing streaming VLMs with their offline parents on 15 benchmarks spanning understanding, trustworthiness, and generalization, we expose a “streaming tax” on offline tasks, trace it to two stages (streaming adaptation and the native streaming protocol), and introduce Stream++, a training-free plugin that narrows the gap.</p>
-        <p class="pub-links"><a href="https://arxiv.org/abs/2611.33474">arXiv</a><a href="https://github.com/AIFrontierLab/Streaming-tax">Code</a></p>
-      </li>
-      <li class="pub" id="pub-fair-privacy">
-        <p class="pub-badges"><span class="badge badge-preprint">Preprint</span><span class="pub-year">2025</span></p>
-        <h3 class="pub-title">On the Fairness of Privacy Protection: Measuring and Mitigating the Disparity of Group Privacy Risk for Differentially Private Machine Learning</h3>
-        <p class="pub-authors"><strong class="me">Zhi Yang</strong>, Changwu Huang, Ke Tang, Xin Yao</p>
-        <p class="pub-venue">arXiv preprint arXiv:2510.09114, 2025</p>
-        <p class="pub-summary">Introduces a membership inference game that efficiently audits worst-case privacy risk to measure privacy-risk disparities across groups, and an adaptive group-specific gradient clipping strategy for <span class="nowrap">DP-SGD</span> that reduces them.</p>
-        <p class="pub-links"><a href="https://arxiv.org/abs/2510.09114">arXiv</a></p>
-      </li>
-      <li class="pub" id="pub-iconip">
-        <p class="pub-badges"><span class="badge">ICONIP 2024</span></p>
-        <h3 class="pub-title">Towards Private and Fair Machine Learning: Group-Specific Differentially Private Stochastic Gradient Descent with Threshold Optimization</h3>
-        <p class="pub-authors"><strong class="me">Zhi Yang</strong>, Changwu Huang, Xin Yao</p>
-        <p class="pub-venue">International Conference on Neural Information Processing (ICONIP), 2024, pp. 66–80. Springer Nature Singapore.</p>
-        <p class="pub-summary">A group-specific <span class="nowrap">DP-SGD</span> training framework combined with classification threshold optimization that jointly reduces accuracy disparities and achieves outcome fairness under differential privacy.</p>
-        <p class="pub-links"><a href="https://link.springer.com/chapter/10.1007/978-981-96-6582-2_5">Paper</a><a href="files/slide_iconip.pdf">Slides</a><a href="https://github.com/ruayz/gs-dpsgd-to">Code</a></p>
-      </li>
-      <li class="pub" id="pub-icann">
-        <p class="pub-badges"><span class="badge">ICANN 2023</span></p>
-        <h3 class="pub-title">An Explainable Feature Selection Approach for Fair Machine Learning</h3>
-        <p class="pub-authors"><strong class="me">Zhi Yang</strong>, Ziming Wang, Changwu Huang, Xin Yao</p>
-        <p class="pub-venue">International Conference on Artificial Neural Networks (ICANN), 2023, pp. 75–86. Springer Nature Switzerland.</p>
-        <p class="pub-summary">ExFS improves outcome fairness by recursively removing features that contribute to unfairness, guided by feature attribution explanations of model predictions.</p>
-        <p class="pub-links"><a href="https://link.springer.com/chapter/10.1007/978-3-031-44198-1_7">Paper</a><a href="files/slide_icann.pdf">Slides</a></p>
-      </li>
-    </ol>
   </section>
 
   <section id="education" aria-labelledby="education-title">

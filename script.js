@@ -1,5 +1,6 @@
 /* Progressive enhancement only: the page is complete without this file.
-   Theme toggle · photo gallery · the cat in the footer · sticky nav. */
+   Theme toggle · photo gallery · big paper figures · the cat in the footer ·
+   paw prints · sticky nav. */
 (function () {
   "use strict";
 
@@ -241,6 +242,112 @@
 
     if (location.hash) pinTo(location.hash.slice(1));
     else pick();
+  }
+
+  /* ----- Paper figures: click one to see it big ----- */
+  // Each figure links to its big picture (images/…-large.webp); without this
+  // script the link simply opens that picture. The small one shows at once
+  // and the big one replaces it as soon as it has loaded.
+  var zoomLinks = document.querySelectorAll(".pub-zoom");
+  if (zoomLinks.length && typeof HTMLDialogElement === "function") {
+    var lightbox = document.createElement("dialog");
+    lightbox.className = "lightbox";
+    lightbox.setAttribute("aria-labelledby", "lightbox-title");
+    lightbox.innerHTML =
+      '<div class="lightbox-head"><p class="lightbox-title" id="lightbox-title"></p>' +
+      '<button class="lightbox-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
+      '<img class="lightbox-img" alt="">';
+    document.body.appendChild(lightbox);
+    var bigImg = lightbox.querySelector(".lightbox-img");
+    var opener = null;
+    Array.prototype.forEach.call(zoomLinks, function (a) {
+      a.addEventListener("click", function (e) {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // new tab, etc.
+        e.preventDefault();
+        var small = a.querySelector("img");
+        var title = a.closest(".pub") && a.closest(".pub").querySelector(".pub-title");
+        lightbox.querySelector(".lightbox-title").textContent = title ? title.textContent : "";
+        bigImg.style.setProperty("--ar", (small.getAttribute("width") / small.getAttribute("height")).toFixed(4));
+        bigImg.alt = small.alt;
+        bigImg.src = small.currentSrc || small.src;
+        var hi = new Image();
+        hi.onload = function () { if (lightbox.open && opener === a) bigImg.src = hi.src; };
+        hi.src = a.href;
+        opener = a;
+        lightbox.showModal();
+      });
+    });
+    lightbox.addEventListener("click", function () { lightbox.close(); }); // a click anywhere closes it
+    lightbox.addEventListener("close", function () {
+      if (opener) opener.focus({ preventScroll: true });
+    });
+  }
+
+  /* ----- Paw prints in the page margins: a cat and a dog walked past ----- */
+  // Each walk is
+  //   [section, side, out, down, animal, heading, steps, turn]
+  //   section = the section it starts beside
+  //   out     = where it starts: px into the margin, beyond the edge of the text
+  //   down    = where it starts: px below the top of that section (minus = above)
+  //   heading = which way it walks, in degrees: 180 = straight down the page,
+  //             a little more = drifting left, a little less = drifting right
+  //   turn    = degrees it turns at each step (+ = clockwise)
+  // Keep every print within about 140px of the text: at 1280px wide (the
+  // narrowest screen that shows them, style.css) the margin is 160px.
+  var WALKS = [
+    ["#research",     "left",  130,  30, "cat", 160, 7,  4],
+    ["#publications", "right",  70,  40, "cat", 182, 8,  1],   // the cat and the dog
+    ["#publications", "right", 106,  64, "dog", 182, 7,  1],   // walking side by side
+    ["#education",    "left",   64,  40, "dog", 192, 7, -1],
+    ["#teaching",     "right", 120, -70, "cat", 192, 8, -1]
+  ];
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function walk(w) {
+    var sec = document.querySelector("main " + w[0]);
+    if (!sec) return;
+    var dog = w[4] === "dog";
+    var size = dog ? 22 : 18, stride = dog ? 56 : 46, stance = dog ? 11 : 9;
+    var box = document.createElement("div");
+    box.className = "paw-walk";
+    box.setAttribute("aria-hidden", "true");
+    box.style.top = w[3] + "px";
+    box.style.left = w[1] === "left" ? -w[2] + "px" : "calc(100% + " + w[2] + "px)";
+    var x = 0, y = 0, a = w[5], n = w[6];
+    for (var i = 0; i < n; i++) {
+      var r = (a - 90) * Math.PI / 180;
+      var foot = i % 2 ? 1 : -1;                          // left foot, right foot
+      var p = document.createElementNS(SVGNS, "svg");
+      p.setAttribute("viewBox", "0 0 24 24");
+      p.setAttribute("class", "paw-print");
+      p.style.cssText = "width:" + size + "px;height:" + size + "px" +
+        ";left:" + (x - Math.sin(r) * stance * foot - size / 2).toFixed(1) + "px" +
+        ";top:" + (y + Math.cos(r) * stance * foot - size / 2).toFixed(1) + "px" +
+        ";transform:rotate(" + (a + foot * 6).toFixed(1) + "deg)" +
+        ";--a:" + Math.min(1, (i + 1) / 3, (n - i) / 4).toFixed(2);   // fades in, then out
+      var u = document.createElementNS(SVGNS, "use");
+      u.setAttribute("href", dog ? "#dogpaw" : "#paw");
+      p.appendChild(u);
+      box.appendChild(p);
+      x += Math.cos(r) * stride; y += Math.sin(r) * stride; a += w[7];
+    }
+    sec.appendChild(box);
+  }
+  WALKS.forEach(walk);
+
+  // As you scroll, each print fades in when it comes into view, a few at a
+  // time in walking order. With reduced motion they are simply there.
+  if ("IntersectionObserver" in window && !reduced()) {
+    root.classList.add("paws-reveal");
+    var pawIO = new IntersectionObserver(function (entries) {
+      entries.filter(function (e) { return e.isIntersecting; })
+        .sort(function (p, q) { return p.boundingClientRect.top - q.boundingClientRect.top; })
+        .forEach(function (e, k) {
+          e.target.style.transitionDelay = k * 110 + "ms";
+          e.target.classList.add("is-in");
+          pawIO.unobserve(e.target);
+        });
+    }, { rootMargin: "0px 0px -10% 0px" });
+    Array.prototype.forEach.call(document.querySelectorAll(".paw-print"), function (p) { pawIO.observe(p); });
   }
 
   // Mobile nav row: fade whichever edge has more links hidden behind it.
